@@ -93,11 +93,60 @@ const pluginTopics: DefaultTheme.SidebarItem[] = [
   },
 ];
 
+const frostctlTopics: DefaultTheme.SidebarItem[] = [
+  {
+    text: 'frostctl 手册',
+    collapsed: false,
+    items: [
+      { text: '命令索引', link: '/frostctl/' },
+      { text: '安装与连接', link: '/frostctl/setup' },
+      { text: '命令帮助与输出', link: '/frostctl/cli' },
+    ],
+  },
+  {
+    text: '连接与实例',
+    collapsed: false,
+    items: [
+      { text: 'bootstrap', link: '/frostctl/bootstrap' },
+      { text: 'remote', link: '/frostctl/remote' },
+      { text: 'instance', link: '/frostctl/instance' },
+      { text: 'status · doctor · adapter · storage', link: '/frostctl/diagnostics' },
+    ],
+  },
+  {
+    text: '设置与集成',
+    collapsed: false,
+    items: [
+      { text: 'config', link: '/frostctl/config' },
+      { text: 'model', link: '/frostctl/model' },
+      { text: 'mcp', link: '/frostctl/mcp' },
+    ],
+  },
+  {
+    text: '日志与排障',
+    collapsed: false,
+    items: [
+      { text: 'logs', link: '/frostctl/logs' },
+      { text: 'trace', link: '/frostctl/trace' },
+      { text: 'session', link: '/frostctl/session' },
+      { text: 'security · billing', link: '/frostctl/security-billing' },
+    ],
+  },
+  {
+    text: '备份与支持',
+    collapsed: false,
+    items: [
+      { text: 'backup', link: '/frostctl/backup' },
+      { text: 'support', link: '/frostctl/support' },
+    ],
+  },
+];
+
 export const nav: DefaultTheme.NavItem[] = [
   {
     text: '使用文档',
     link: '/guide/quick-start',
-    activeMatch: '^/(?!reference/|development/|plugins/)',
+    activeMatch: '^/(?!reference/|development/|plugins/|frostctl/)',
   },
   {
     text: '插件',
@@ -109,6 +158,11 @@ export const nav: DefaultTheme.NavItem[] = [
     link: '/reference/configuration',
     activeMatch: '^/(reference|development)/',
   },
+  {
+    text: 'frostctl',
+    link: '/frostctl/',
+    activeMatch: '^/frostctl/',
+  },
 ];
 
 export const sidebar: DefaultTheme.SidebarMulti = {
@@ -116,4 +170,5 @@ export const sidebar: DefaultTheme.SidebarMulti = {
   '/reference/': referenceTopics,
   '/development/': referenceTopics,
   '/plugins/': pluginTopics,
+  '/frostctl/': frostctlTopics,
 };
