@@ -8,22 +8,22 @@
 
 不传 `--remote` 时，`frostctl` 只连接本机管理接口（IPC），不回退到 HTTP，也不使用之前保存的远程连接。请先启动服务端。
 
-**Linux：**默认套接字为 `/run/frostagent/management.sock`。客户端必须是同一用户命名空间中的 UID 0。原生部署应由服务管理器为运行账号准备 `/run/frostagent`（`0700`）；父目录必须由 root 或服务账号控制，且其他账号不可写。未能准备目录时，服务端仍可运行，但本机管理不可用。
+- Linux：默认套接字为 `/run/frostagent/management.sock`。客户端必须是同一用户命名空间中的 UID 0。原生部署应由服务管理器为运行账号准备 `/run/frostagent`（`0700`）；父目录必须由 root 或服务账号控制，且其他账号不可写。未能准备目录时，服务端仍可运行，但本机管理不可用。
 
 ```bash
 sudo frostctl version --server
 sudo frostctl instance list
 ```
 
-**Docker：**在 Compose 项目目录执行，在运行 FrostAgent 的同一个容器内以 UID 0 调用命令。服务端仍以 UID 10001 运行。若启动时用 `-f` 指定了 Compose 文件，执行 `exec` 时也使用同一组文件；不要把管理套接字挂载给其他容器。
+- Docker：在 Compose 项目目录执行，在运行 FrostAgent 的同一个容器内以 UID 0 调用命令。服务端仍以 UID 10001 运行。若启动时用 `-f` 指定了 Compose 文件，执行 `exec` 时也使用同一组文件；不要把管理套接字挂载给其他容器。
 
 ```bash
 docker compose exec --user 0 frostagent frostctl instance list
 ```
 
-**Windows：**从「以管理员身份运行」的 PowerShell 执行。默认命名管道为 `\\.\pipe\FrostAgent.Management`。服务端须以提升权限的管理员或 SYSTEM 身份运行，或由 SCM 注册的 `FrostAgent` 服务运行，且管道进程就是 SCM 记录的服务进程。`frostctl` 不安装 Windows 服务。
+- Windows：从「以管理员身份运行」的 PowerShell 执行。默认命名管道为 `\\.\pipe\FrostAgent.Management`。服务端须以提升权限的管理员或 SYSTEM 身份运行，或由 SCM 注册的 `FrostAgent` 服务运行，且管道进程就是 SCM 记录的服务进程。`frostctl` 不安装 Windows 服务。
 
-其他平台不支持本机 IPC；如需管理，请使用 HTTPS。
+包括 MacOS 在内的其他平台不支持本机 IPC；如需管理，请使用 HTTPS。
 
 ## 连接远程部署
 
