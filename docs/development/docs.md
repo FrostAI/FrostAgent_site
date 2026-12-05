@@ -41,6 +41,7 @@ npm run docs:preview
 | `reference/` | 配置和 API 入口 |
 | `operations/` | 数据、安全、日志与升级 |
 | `development/` | 开发和文档维护 |
+| `frostctl/` | frostctl 命令手册 |
 | `.vitepress/config.ts` | 基路径、输出目录、导航、搜索及编辑链接 |
 | `.vitepress/navigation.ts` | 统一主题导航与侧边栏 |
 | `.vitepress/theme/` | 官网红色主题与暗色模式 |
