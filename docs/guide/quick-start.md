@@ -25,7 +25,7 @@ next:
 
 ## 1. 安装并打开控制台
 
-下面使用本机源码构建。准备 Go 1.27.3 或更高版本、Node.js 22 或更高版本、pnpm 10.33.0，以及 Make 和 Bash。
+可直接[下载预编译包](./installation#下载预编译包)，无需自行编译。下面使用本机源码构建。准备 Go 1.27.3 或更高版本、Node.js 22 或更高版本、pnpm 10.33.0，以及 Make 和 Bash。
 
 ```bash
 git clone https://github.com/GuaiZai233/FrostAgent.git
@@ -42,7 +42,7 @@ make build
 
 打开控制台（默认 `http://127.0.0.1:11024`），进入[设置 → 访问凭据](http://127.0.0.1:11024/#/settings?tab=credentials)，在「API / 控制平面访问凭据」中填入令牌并保存，再创建实例。
 
-默认数据库为 `data/frostagent.db`，外部适配器监听 `127.0.0.1:11023`。以后也从仓库根目录启动，保持数据与示例对话模板路径一致。
+默认数据库为 `data/frostagent.db`，外部适配器监听 `127.0.0.1:11023`。以后也从同一工作目录启动，保持数据与示例对话模板路径一致。
 
 ::: warning 访问范围
 本地运行应使用受信任的环境。公网管理先完成[管理面认证](../operations/security#管理面认证)；建议配置 Cloudflare Access 等前置。不要贪图方便而直接暴露管理端口。

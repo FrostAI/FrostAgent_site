@@ -12,7 +12,7 @@ const topics: DefaultTheme.SidebarItem[] = [
     text: '安装与接入',
     collapsed: false,
     items: [
-      { text: '源码安装', link: '/guide/installation' },
+      { text: '安装与构建', link: '/guide/installation' },
       { text: 'Docker 部署', link: '/guide/docker' },
       { text: '部署与网络', link: '/guide/deployment' },
       { text: 'OneBot v11', link: '/adapters/onebot' },
