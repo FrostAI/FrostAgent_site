@@ -18,14 +18,17 @@
 
 ## 示例
 
-先添加连接，再从可信的密码管理器或其他安全来源将令牌通过管道传给 `remote token set`。下例假设 `FROST_TOKEN` 已在当前 Bash 会话中安全读入，替换 HTTPS 地址后运行：
+下例假设已从密码管理器等可信来源将令牌读入当前 Bash 会话的 `FROST_TOKEN` 变量。替换 HTTPS 地址后运行，核对 `remote show` 显示的连接地址，确认无误后输入 `yes`。如果 `homelab` 已存在，添加会失败，请换一个未使用的连接名。
 
 ```bash
-frostctl remote add homelab --url https://agent.example
-printf '%s\n' "$FROST_TOKEN" | frostctl remote token set homelab --stdin
-unset FROST_TOKEN
-frostctl remote show homelab
-frostctl instance list --remote homelab --output json
+if frostctl remote add homelab --url https://agent.example &&
+   frostctl remote show homelab &&
+   read -r -p '确认将令牌用于此地址？输入 yes 继续：' confirm &&
+   [[ $confirm == yes ]]; then
+  printf '%s' "$FROST_TOKEN" | frostctl remote token set homelab --stdin &&
+    frostctl instance list --remote homelab --output json
+fi
+unset FROST_TOKEN confirm
 ```
 
 ## 凭据存储

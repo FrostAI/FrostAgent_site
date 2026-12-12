@@ -6,12 +6,16 @@
 frostctl help [<命令>...]
 ```
 
-不带命令时列出全部命令；只输入 `frostctl` 也会显示帮助。提供命令组或完整子命令时，显示匹配的命令、选项和约束。不需要连接服务端。
+`frostctl`、`frostctl help` 和 `frostctl --help` 均显示帮助首页。指定命令组或完整子命令可查看相应的用法、选项和约束，不需要连接服务端。
 
 ```bash
-frostctl help config
-frostctl help model endpoint update
+frostctl --help
+frostctl model endpoint --help
+frostctl model endpoint add --help
+frostctl help model endpoint add
 ```
+
+`--help` 必须紧跟在命令路径末尾，不带执行时的位置参数或其他选项。例如查询 `model endpoint add` 的帮助时，不要加 `--file`。
 
 ## frostctl schema
 

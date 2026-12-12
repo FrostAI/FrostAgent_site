@@ -31,7 +31,7 @@ docker compose exec --user 0 frostagent frostctl bootstrap init
 
 成功后命令只显示一次由 64 个十六进制字符组成的令牌；`--output json` 也会在 `data.token` 中返回原文。在 Web 控制台的「设置 → 访问凭据」填入并保存该值。
 
-已有 `MCP_CONTROL_TOKEN` 或 `ADMIN_TOKEN` 时，不会修改或显示现有令牌。命令退出码为 `1`，JSON 错误码为 `already_configured`。更换已有令牌请使用 [`frostctl config secret set`](./config#frostctl-config-secret)，不要重复初始化。
+已配置全局 `CONTROL_TOKEN` 时，不会修改或显示现有令牌。命令退出码为 `1`，JSON 错误码为 `already_configured`。更换已有令牌请使用 [`frostctl config secret set`](./config#frostctl-config-secret)，不要重复初始化。
 
 预期返回结果：
 ```
@@ -42,6 +42,10 @@ generated_token_here
 
 ## 本机接口不可用时
 
-可以在服务的部署环境中设置 `FROSTAGENT_BOOTSTRAP_CONTROL_TOKEN`，然后启动服务。该值须为 32–4096 个不含空格的可打印 ASCII 字符；后端仅在两个全局令牌都未配置时将它写入数据库。保存浏览器凭据后，从部署环境移除此变量。它不用于轮换已配置的令牌。
+可以在服务的部署环境中设置 `FROSTAGENT_BOOTSTRAP_CONTROL_TOKEN`，然后启动服务。请使用 32–4096 个不含空格的随机可打印 ASCII 字符。后端仅在全局 `CONTROL_TOKEN` 为空时将它写入数据库。保存浏览器凭据后，从部署环境移除此变量。它不用于轮换已配置的令牌。
 
-从旧版升级时，优先在升级前配置管理令牌，并让自动化为管理请求发送 `Authorization: Bearer`。切换数据库时，准备目标库自己的令牌；旧库的令牌不会自动迁移。
+## 从旧版升级
+
+升级前请备份数据库，并检查旧版全局令牌。数据库升级到 v23 时，`MCP_CONTROL_TOKEN` 和 `ADMIN_TOKEN` 合并为 `CONTROL_TOKEN`。只有一个旧键时直接重命名；两个旧键的值相同时合并。若两个旧键的值不同，或迁移前已有 `CONTROL_TOKEN`，升级会中止并保留原数据。
+
+自动化脚本发送管理请求时，使用 `Authorization: Bearer <管理令牌>`，将 `<管理令牌>` 替换为当前令牌。切换数据库时，准备目标库自己的令牌；旧库的令牌不会自动迁移。
