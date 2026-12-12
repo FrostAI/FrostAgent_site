@@ -16,6 +16,18 @@ oras pull --platform linux/amd64 ghcr.io/guaizai233/frostagent-binaries:latest
 
 在解压目录运行 `./frostagent`（Windows 为 `.\frostagent.exe`），然后直接跳到[安装后检查](#安装后检查)。
 
+## 支持的平台 
+| 平台 | main / latest | SHA 历史版本 |
+| :--- | :---: | :---: |
+| Linux AMD64 | ✅ | ✅ |
+| Windows AMD64 | ✅ | ✅ |
+| Linux ARM64 | ✅ | — |
+| Windows ARM64 | ✅ | — |
+| macOS AMD64 | ✅ | — |
+| macOS ARM64 | ✅ | — |
+| Linux 386 | ✅ | — |
+| Windows 386 | ✅ | — |
+
 ## 工具要求
 
 | 工具        | 要求与用途                                                         |
