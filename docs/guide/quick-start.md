@@ -17,7 +17,7 @@ next:
 现如今的 Coding Agent 功能非常强大。可以复制以下提示词，粘贴进自己的 Claude Code、Codex、Opencode、Deepseek Harness 等 Agent 以快速部署本项目。注意保证 Agent 权限配置得当且网络环境可达！
 
 ```plain_text
-请阅读 `https://raw.githubusercontent.com/GuaiZai233/FrostAgent/refs/heads/main/.frostagent/DEPLOY_zh_CN.md`，
+请阅读 `https://raw.githubusercontent.com/GuaiZai233/FrostAgent/refs/heads/main/.frostagent/DEPLOY.md`，
 协助我部署 FrostAgent 项目。
 ```
 
