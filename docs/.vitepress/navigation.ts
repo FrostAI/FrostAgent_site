@@ -83,16 +83,6 @@ const referenceTopics: DefaultTheme.SidebarItem[] = [
   },
 ];
 
-const pluginTopics: DefaultTheme.SidebarItem[] = [
-  {
-    text: '插件',
-    collapsed: false,
-    items: [
-      { text: '插件权限模型', link: '/plugins/permissions' },
-    ],
-  },
-];
-
 const frostctlTopics: DefaultTheme.SidebarItem[] = [
   {
     text: 'frostctl 手册',
@@ -146,12 +136,7 @@ export const nav: DefaultTheme.NavItem[] = [
   {
     text: '使用文档',
     link: '/guide/quick-start',
-    activeMatch: '^/(?!reference/|development/|plugins/|frostctl/)',
-  },
-  {
-    text: '插件',
-    link: '/plugins/permissions',
-    activeMatch: '^/plugins/',
+    activeMatch: '^/(?!reference/|development/|frostctl/)',
   },
   {
     text: '参考与开发',
@@ -169,6 +154,5 @@ export const sidebar: DefaultTheme.SidebarMulti = {
   '/': topics,
   '/reference/': referenceTopics,
   '/development/': referenceTopics,
-  '/plugins/': pluginTopics,
   '/frostctl/': frostctlTopics,
 };
