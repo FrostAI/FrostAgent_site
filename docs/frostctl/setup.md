@@ -1,6 +1,6 @@
 # 安装与连接
 
-使用与服务端同版本的 `frostctl`。后端发行包同时包含 `frostagent` 和 `frostctl`（Windows 文件名带 `.exe`）；Docker 镜像中的命令位于 `/usr/local/bin/frostctl`。
+使用与服务端同版本的 `frostctl`。[预编译包](../guide/installation#下载预编译包)同时包含 `frostagent` 和 `frostctl`（Windows 文件名带 `.exe`）；Docker 镜像中的命令位于 `/usr/local/bin/frostctl`。
 
 从 FrostAgent 源码构建时，先[生成 Go 协议代码](../guide/installation)，再在源码根目录执行 `make build-frostctl`，产物为 `bin/frostctl`。在 Windows PowerShell 中可执行 `go build -o bin/frostctl.exe ./cmd/frostctl`。若未将程序加入 `PATH`，请用实际路径替换下文的 `frostctl`，例如 `./bin/frostctl` 或 `.\bin\frostctl.exe`。
 

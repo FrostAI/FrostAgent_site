@@ -1,6 +1,20 @@
 # 安装与构建
 
-本页用于本机源码运行。使用容器请直接看 [Docker 部署](./docker)。如需构建或使用 `frostctl`，见[命令行工具的安装与连接](../frostctl/setup)。
+本机运行可下载预编译包或从源码构建。使用容器请直接看 [Docker 部署](./docker)。如需构建或使用 `frostctl`，见[命令行工具的安装与连接](../frostctl/setup)。
+
+## 下载预编译包
+
+使用 [ORAS](https://oras.land/docs/installation) 1.4.0 在空目录中下载对应平台的 ZIP 包，无需 Docker。以 Linux AMD64 为例：
+
+```bash
+oras pull --platform linux/amd64 ghcr.io/guaizai233/frostagent-binaries:latest
+```
+
+将 `linux/amd64` 换成实际平台，如 `windows/amd64` 或 `darwin/arm64`。Linux 和 Windows 支持 `amd64`、`arm64`、`386`，macOS 支持 `amd64` 和 `arm64`。
+
+`latest` 与 `main` 指向同一开发版，并非稳定版。可将 `latest` 换成已发布的版本标签。按 `sha-<完整提交 SHA>` 下载时仅支持 `linux/amd64` 和 `windows/amd64`，除当前提交外保留最近 10 个历史构建。
+
+在解压目录运行 `./frostagent`（Windows 为 `.\frostagent.exe`），然后直接跳到[安装后检查](#安装后检查)。
 
 ## 工具要求
 
@@ -84,7 +98,7 @@ Buf 的本地插件通过 `PATH` 查找；Go 安装工具后要确保终端能�
 
 ## 安装后检查
 
-首次启动且尚未设置管理令牌时，保持服务运行，在另一个私人终端中进入源码根目录。确认[本机管理接口](../frostctl/setup#连接本机)可用后，按系统执行以下命令。令牌只显示一次，不要将输出发送给他人或写入日志。
+首次启动且尚未设置管理令牌时，保持服务运行，在另一个私人终端中进入源码根目录或预编译包的解压目录。确认[本机管理接口](../frostctl/setup#连接本机)可用后，按系统执行以下命令。使用预编译包时，将 `./bin/frostctl` 换成 `./frostctl`，Windows 下将 `.\bin\frostctl.exe` 换成 `.\frostctl.exe`。令牌只显示一次，不要将输出发送给他人或写入日志。
 
 ::: code-group
 
