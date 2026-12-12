@@ -2,8 +2,8 @@
 layout: home
 title: 使用文档
 hero:
-  name: FrostAgent 文档
-  text: 从安装到日常使用
+  name: FrostAgent
+  text: 文档
   tagline: 完成安装、模型配置与平台接入，再按主题查阅记忆、工具、部署和维护说明。
   actions:
     - theme: brand

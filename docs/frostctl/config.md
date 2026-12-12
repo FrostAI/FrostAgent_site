@@ -30,7 +30,7 @@ frostctl config schema [<键>] <范围>
 | `frostctl config secret set <键> <范围> --stdin` | 从标准输入读入一行非空的敏感值。 |
 | `frostctl config secret unset <键> <范围>` | 移除敏感键的覆盖。 |
 
-`--stdin` 最多读取 4096 字节（含换行）。不要将秘密写进命令参数、配置文件或 Shell 历史。若要轮换全局 `MCP_CONTROL_TOKEN`，在[本机管理接口](./setup#连接本机)上把新令牌通过管道传给 `frostctl config secret set MCP_CONTROL_TOKEN --scope global --stdin`；然后更新 Web 控制台和保存了[远程凭据](./remote)的客户端。
+`--stdin` 最多读取 4096 字节（含换行）。不要将秘密写进命令参数、配置文件或 Shell 历史。若要轮换全局 `CONTROL_TOKEN`，在[本机管理接口](./setup#连接本机)上把新令牌通过管道传给 `frostctl config secret set CONTROL_TOKEN --scope global --stdin`；然后更新 Web 控制台和保存了[远程凭据](./remote)的客户端。
 
 ## 配置文件
 
