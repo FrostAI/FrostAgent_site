@@ -17,7 +17,7 @@ next:
 现如今的 Coding Agent 功能非常强大。可以复制以下提示词，粘贴进自己的 Claude Code、Codex、Opencode、Deepseek Harness 等 Agent 以快速部署本项目。注意保证 Agent 权限配置得当且网络环境可达！
 
 ```plain_text
-请阅读 `https://raw.githubusercontent.com/GuaiZai233/FrostAgent/refs/heads/main/.frostagent/DEPLOY_zh_CN.md`，
+请阅读 `https://raw.githubusercontent.com/GuaiZai233/FrostAgent/refs/heads/main/.frostagent/DEPLOY.md`，
 协助我部署 FrostAgent 项目。
 ```
 
@@ -38,13 +38,10 @@ make build
 
 命令在应用仓库根目录执行。Windows 也可使用无需 Make / Bash 的 [PowerShell 构建步骤](./installation#windows-powershell-构建)，生成后启动 `.\bin\app.exe`。构建产物和工具说明见[安装与构建](./installation)。
 
+即使从本机访问，管理接口也需要令牌。首次启动后，保持服务运行，在另一个私人终端中按[安装后检查](./installation#安装后检查)初始化令牌。若已有令牌，直接使用现有值。
 
+打开控制台（默认 `http://127.0.0.1:11024`），进入[设置 → 访问凭据](http://127.0.0.1:11024/#/settings?tab=credentials)，在「API / 控制平面访问凭据」中填入令牌并保存，再创建实例。
 
-原生程序首次运行后，打开：
-
-```plain_text
-http://127.0.0.1:8080
-```
 默认数据库为 `data/frostagent.db`，外部适配器监听 `127.0.0.1:11023`。以后也从仓库根目录启动，保持数据与示例对话模板路径一致。
 
 ::: warning 访问范围

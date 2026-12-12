@@ -1,6 +1,6 @@
 # 安装与构建
 
-本页用于本机源码运行。使用容器请直接看 [Docker 部署](./docker)。
+本页用于本机源码运行。使用容器请直接看 [Docker 部署](./docker)。如需构建或使用 `frostctl`，见[命令行工具的安装与连接](../frostctl/setup)。
 
 ## 工具要求
 
@@ -32,7 +32,7 @@ make build
 ./bin/app
 ```
 
-`make build` 会生成协议代码、构建控制台和服务端。启动后打开 `http://127.0.0.1:8080`，继续[创建并启用 Bot](./quick-start#_2-创建并启用-bot)。
+`make build` 会生成协议代码，构建控制台、服务端和 `frostctl`。服务启动后，按[安装后检查](#安装后检查)配置管理令牌。
 
 ::: details 其他构建命令
 
@@ -59,7 +59,7 @@ pnpm --filter @frostagent/web build
 buf generate --template buf.gen.yaml
 New-Item -ItemType Directory -Force bin
 go build -o bin/app.exe ./cmd/app
-go build -o bin/agent.exe ./cmd/agent
+go build -o bin/frostctl.exe ./cmd/frostctl
 .\bin\app.exe
 ```
 
@@ -74,7 +74,7 @@ Buf 的本地插件通过 `PATH` 查找；Go 安装工具后要确保终端能�
 | 路径                           | 内容                                      |
 | ------------------------------ | ----------------------------------------- |
 | `bin/app` 或 `bin/app.exe`     | 主服务，包含嵌入的控制台静态资源          |
-| `bin/agent` 或 `bin/agent.exe` | 旧版 JSON 记忆文件管理工具                |
+| `bin/frostctl` 或 `bin/frostctl.exe` | 管理命令行工具，用于初始化令牌和管理实例 |
 | `internal/frontend/dist/`      | 控制台静态资源，Go 编译时嵌入             |
 | `gen/`                         | 生成的 Go 协议代码                        |
 
@@ -84,4 +84,22 @@ Buf 的本地插件通过 `PATH` 查找；Go 安装工具后要确保终端能�
 
 ## 安装后检查
 
-启动主程序，打开控制台，创建实例并完成[快速开始](./quick-start)。如果 Go 编译报缺少前端资源或 `gen/proto` 包，先构建控制台和生成 Go 协议；不要用空目录代替实际前端构建。
+首次启动且尚未设置管理令牌时，保持服务运行，在另一个私人终端中进入源码根目录。确认[本机管理接口](../frostctl/setup#连接本机)可用后，按系统执行以下命令。令牌只显示一次，不要将输出发送给他人或写入日志。
+
+::: code-group
+
+```bash [Linux]
+sudo ./bin/frostctl bootstrap init
+```
+
+```powershell [Windows 管理员 PowerShell]
+.\bin\frostctl.exe bootstrap init
+```
+
+:::
+
+若本机管理接口不可用（例如在 macOS 上运行），可[通过部署环境初始化令牌](../frostctl/bootstrap#本机接口不可用时)后重启服务。已有令牌时跳过初始化。
+
+打开 [http://127.0.0.1:11024/#/settings?tab=credentials](http://127.0.0.1:11024/#/settings?tab=credentials)，在「设置 → 访问凭据」中填入并保存管理令牌，再[创建并启用 Bot](./quick-start#_2-创建并启用-bot)。
+
+如果 Go 编译报缺少前端资源或 `gen/proto` 包，先构建控制台和生成 Go 协议；不要用空目录代替实际前端构建。
