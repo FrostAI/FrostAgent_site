@@ -35,10 +35,10 @@ oras pull --platform linux/amd64 ghcr.io/guaizai233/frostagent-binaries:latest
 | Go          | 1.27.3 或更高版本，以编译服务端与协议工具                       |
 | Node.js     | 使用 22 或更高版本，以构建控制台                             |
 | pnpm        | 根 `package.json` 固定为 10.33.0；使用仓库的 `pnpm-lock.yaml`      |
-| Buf         | 编译 Protobuf |
+| Buf         | 编译 Protobuf；使用 Make 构建时会自动安装到 `.tools/bin` |
 | Make + Bash | 使用根 `Makefile` 时需要；其中指定 `SHELL := /bin/bash`，需确保 Make 能找到 Bash |
 
-检查 PATH 以确认 `go version`、`node --version`、`pnpm --version` 与 `buf --version` 可用。
+检查 PATH 以确认 `go version`、`node --version` 与 `pnpm --version` 可用。使用 PowerShell 手动构建时需自行准备 `buf`。
 
 ## 获取源码
 
@@ -52,13 +52,11 @@ cd FrostAgent
 ## 1° Make 构建 {#make-构建}
 
 ```bash
-pnpm install --frozen-lockfile
-go install github.com/bufbuild/buf/cmd/buf@latest
 make build
 ./bin/app
 ```
 
-`make build` 会生成协议代码，构建控制台、服务端和 `frostctl`。服务启动后，按[安装后检查](#安装后检查)配置管理令牌。
+首次构建会自动通过 pnpm 安装前端依赖，并把 `buf` 与 protoc 插件安装到 `.tools/bin`。`make build` 会生成协议代码，构建控制台、服务端和 `frostctl`。服务启动后，按[安装后检查](#安装后检查)配置管理令牌。
 
 ::: details 其他构建命令
 
@@ -77,7 +75,7 @@ make build
 
 ```powershell
 pnpm install --frozen-lockfile
-go install github.com/bufbuild/buf/cmd/buf@latest
+go install github.com/bufbuild/buf/cmd/buf@v1.75.0
 go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.36.11
 go install connectrpc.com/connect/cmd/protoc-gen-connect-go@v1.20.0
 pnpm exec buf generate --template buf.gen.web.yaml

@@ -30,13 +30,11 @@ next:
 ```bash
 git clone https://github.com/GuaiZai233/FrostAgent.git
 cd FrostAgent
-pnpm install --frozen-lockfile
-go install github.com/bufbuild/buf/cmd/buf@latest
 make build
 ./bin/app
 ```
 
-命令在应用仓库根目录执行。Windows 也可使用无需 Make / Bash 的 [PowerShell 构建步骤](./installation#windows-powershell-构建)，生成后启动 `.\bin\app.exe`。构建产物和工具说明见[安装与构建](./installation)。
+首次构建会自动通过 pnpm 安装前端依赖，并安装 `buf` 与 protoc 插件。命令在应用仓库根目录执行。Windows 也可使用无需 Make / Bash 的 [PowerShell 构建步骤](./installation#windows-powershell-构建)，生成后启动 `.\bin\app.exe`。构建产物和工具说明见[安装与构建](./installation)。
 
 即使从本机访问，管理接口也需要令牌。首次启动后，保持服务运行，在另一个私人终端中按[安装后检查](./installation#安装后检查)初始化令牌。若已有令牌，直接使用现有值。
 

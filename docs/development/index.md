@@ -28,11 +28,11 @@ FrostAgent 使用 Go 服务端、ConnectRPC / Protobuf 协议、Vite + 原生 Ty
 按[安装与构建](../guide/installation)准备工具：
 
 ```bash
-pnpm install --frozen-lockfile
-go install github.com/bufbuild/buf/cmd/buf@latest
 make proto-tools
 make proto-generate
 ```
+
+`make proto-tools` 会自动安装固定版本的 `buf` 与 protoc 插件；`make proto-generate` 会按需安装 pnpm 前端依赖。
 
 协议定义位于 `api/proto/frostagent/v1/`，Buf 模块根目录是 `api/proto/`。修改 `.proto` 后同步生成 Go 和 TypeScript 协议：Go 输出到 `gen/proto/frostagent/v1/`，TypeScript 输出到 `libs/frostagent-proto/src/generated/frostagent/v1/`。生成目录不能作为协议定义的修改入口，按仓库现有跟踪规则处理生成产物。
 
